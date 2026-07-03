@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Burcu Örer</title>
+<meta name="description" content="Burcu Örer — görsel iletişim tasarımı öğrencisi; 3D animasyon, hareketli grafik ve marka odaklı işler üretiyor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&family=Space+Grotesk:wght@300;400;500&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gece:#0d0f1e;        /* zemin — koyu lacivert */
+    --gece-2:#12152b;      /* karo zemini */
+    --kagit:#e8e7ef;       /* başlıklar */
+    --sis:#a7a9bc;         /* gövde metni */
+    --cizgi:#23263f;       /* hatlar */
+    --vapor:#b984a8;       /* sönük pembe vurgu */
+    --indigo:#5a5d9e;      /* sönük indigo vurgu */
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--gece);
+    color:var(--sis);
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:300;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+  }
+  a{color:inherit;text-decoration:none}
+
+  /* ---------- üst bölüm ---------- */
+  header{
+    max-width:1080px;margin:0 auto;width:100%;
+    padding:48px 32px 24px;
+    display:flex;flex-direction:column;align-items:center;gap:28px;
+  }
+  .monogram{
+    font-family:'Syne',sans-serif;font-weight:700;font-size:28px;
+    color:var(--kagit);letter-spacing:.02em;line-height:1;
+    position:relative;
+  }
+  .monogram em{font-style:normal;color:var(--vapor)}
+  nav{display:flex;gap:36px}
+  nav a{
+    font-family:'Space Mono',monospace;font-size:13px;letter-spacing:.12em;
+    text-transform:lowercase;color:var(--sis);
+    padding:4px 2px;border-bottom:1px solid transparent;
+    transition:color .25s,border-color .25s;
+  }
+  nav a:hover,nav a:focus-visible{color:var(--kagit)}
+  nav a.aktif{color:var(--kagit);border-bottom-color:var(--vapor)}
+  nav a:focus-visible{outline:1px solid var(--vapor);outline-offset:4px}
+
+  main{flex:1;max-width:1080px;margin:0 auto;width:100%;padding:24px 32px 72px}
+  section{display:none;animation:belir .5s ease}
+  section.acik{display:block}
+  @keyframes belir{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  /* ---------- işler: karo ızgarası ---------- */
+  .izgara{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .karo{
+    position:relative;display:block;aspect-ratio:1/1;overflow:hidden;
+    background:var(--gece-2);border:1px solid var(--cizgi);
+  }
+  .karo svg{width:100%;height:100%;display:block}
+  .karo .ortu{
+    position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:10px;text-align:center;
+    background:rgba(13,15,30,.72);opacity:0;transition:opacity .35s ease;
+    padding:24px;
+  }
+  .karo:hover .ortu,.karo:focus-visible .ortu{opacity:1}
+  .karo:focus-visible{outline:1px solid var(--vapor);outline-offset:3px}
+  .karo h2{
+    font-family:'Syne',sans-serif;font-weight:600;font-size:clamp(20px,2.6vw,28px);
+    color:var(--kagit);letter-spacing:.01em;
+  }
+  .karo .gor{
+    font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.22em;
+    color:var(--vapor);
+  }
+  .karo .tur{
+    position:absolute;left:14px;bottom:12px;
+    font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;
+    color:var(--sis);opacity:.7;
+  }
+
+  /* karo görselleri — kendi kapak GIF'lerinle değiştirilebilir */
+  .yavas-don{transform-origin:center;animation:don 90s linear infinite}
+  @keyframes don{to{transform:rotate(360deg)}}
+  .nabiz{animation:nabiz 5s ease-in-out infinite}
+  @keyframes nabiz{0%,100%{opacity:.55}50%{opacity:1}}
+  .suzul{animation:suzul 7s ease-in-out infinite}
+  @keyframes suzul{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  @media (prefers-reduced-motion:reduce){
+    .yavas-don,.nabiz,.suzul{animation:none}
+    section{animation:none}
+  }
+
+  /* ---------- hakkında ---------- */
+  .bilgi{max-width:640px;margin:24px auto 0;display:flex;flex-direction:column;gap:24px}
+  .bilgi h1{
+    font-family:'Syne',sans-serif;font-weight:600;font-size:clamp(26px,4vw,38px);
+    color:var(--kagit);line-height:1.25;
+  }
+  .bilgi h1 em{font-style:normal;color:var(--vapor)}
+  .bilgi p{font-size:16.5px;line-height:1.75}
+  .bilgi .liste{
+    border-top:1px solid var(--cizgi);padding-top:20px;
+    display:flex;flex-direction:column;gap:10px;
+    font-family:'Space Mono',monospace;font-size:13px;letter-spacing:.06em;
+  }
+  .bilgi .liste a{color:var(--kagit);border-bottom:1px solid var(--cizgi);transition:border-color .25s}
+  .bilgi .liste a:hover{border-bottom-color:var(--vapor)}
+  .etiket{color:var(--indigo)}
+
+  /* ---------- arşiv ---------- */
+  .arsiv{max-width:720px;margin:24px auto 0}
+  .arsiv ol{list-style:none;counter-reset:is}
+  .arsiv li{counter-increment:is;border-bottom:1px solid var(--cizgi)}
+  .arsiv li a{
+    display:flex;align-items:baseline;gap:20px;padding:20px 4px;
+    transition:padding-left .25s;
+  }
+  .arsiv li a:hover{padding-left:14px}
+  .arsiv li a::before{
+    content:counter(is,decimal-leading-zero);
+    font-family:'Space Mono',monospace;font-size:12px;color:var(--indigo);
+  }
+  .arsiv .ad{font-family:'Syne',sans-serif;font-weight:500;font-size:19px;color:var(--kagit);flex:1}
+  .arsiv .yil{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.1em;color:var(--sis)}
+
+  /* ---------- alt bölüm ---------- */
+  footer{
+    border-top:1px solid var(--cizgi);
+    padding:26px 32px;text-align:center;
+    font-family:'Space Mono',monospace;font-size:12.5px;letter-spacing:.06em;
+    color:var(--sis);
+  }
+  footer span{color:var(--indigo);padding:0 10px}
+  footer a{border-bottom:1px solid transparent;transition:color .25s,border-color .25s}
+  footer a:hover{color:var(--kagit);border-bottom-color:var(--vapor)}
+
+  @media (max-width:680px){
+    .izgara{grid-template-columns:1fr;gap:20px}
+    header{padding:36px 20px 16px}
+    main{padding:16px 20px 56px}
+    nav{gap:26px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="monogram" href="#isler" data-hedef="isler">burcu<em>*</em>örer</a>
+  <nav>
+    <a href="#isler" data-hedef="isler" class="aktif">işler</a>
+    <a href="#hakkinda" data-hedef="hakkinda">hakkında</a>
+    <a href="#arsiv" data-hedef="arsiv">arşiv</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ============ İŞLER ============ -->
+  <section id="isler" class="acik">
+    <div class="izgara">
+
+      <!-- Marble Skies -->
+      <a class="karo" href="https://www.behance.net/gallery/251241089/360-VR-Project-Great-Gig-In-The-Sky-(Pink-Floyd)" target="_blank" rel="noopener">
+        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="gok" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#12152b"/>
+              <stop offset=".55" stop-color="#3a2d55"/>
+              <stop offset="1" stop-color="#6e4a6b"/>
+            </linearGradient>
+            <linearGradient id="gunes" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#c99ab8"/>
+              <stop offset="1" stop-color="#7d6aa3"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="400" fill="url(#gok)"/>
+          <circle class="nabiz" cx="200" cy="180" r="86" fill="url(#gunes)"/>
+          <g stroke="#12152b" stroke-width="7">
+            <line x1="100" y1="196" x2="300" y2="196"/>
+            <line x1="106" y1="216" x2="294" y2="216"/>
+            <line x1="118" y1="236" x2="282" y2="236"/>
+            <line x1="140" y1="256" x2="260" y2="256"/>
+          </g>
+          <g stroke="#8f86c4" stroke-width="1" opacity=".5">
+            <line x1="0" y1="300" x2="400" y2="300"/>
+            <line x1="0" y1="322" x2="400" y2="322"/>
+            <line x1="0" y1="352" x2="400" y2="352"/>
+            <line x1="0" y1="392" x2="400" y2="392"/>
+            <line x1="200" y1="290" x2="200" y2="400"/>
+            <line x1="200" y1="290" x2="60" y2="400"/>
+            <line x1="200" y1="290" x2="340" y2="400"/>
+            <line x1="200" y1="290" x2="-80" y2="400"/>
+            <line x1="200" y1="290" x2="480" y2="400"/>
+          </g>
+        </svg>
+        <span class="tur">360° vr · blender</span>
+        <span class="ortu"><h2>Marble Skies</h2><span class="gor">— görüntüle —</span></span>
+      </a>
+
+      <!-- Negatif Tattoo -->
+      <a class="karo" href="https://www.behance.net/gallery/250768467/negatif" target="_blank" rel="noopener">
+        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="400" height="400" fill="#0a0a0f"/>
+          <circle cx="160" cy="200" r="110" fill="#e8e7ef"/>
+          <circle class="suzul" cx="248" cy="200" r="110" fill="#0a0a0f"/>
+          <text x="200" y="356" text-anchor="middle" fill="#e8e7ef" font-family="Space Mono,monospace" font-size="20" letter-spacing="10">NEGATİF</text>
+        </svg>
+        <span class="tur">marka kimliği</span>
+        <span class="ortu"><h2>Negatif Tattoo</h2><span class="gor">— görüntüle —</span></span>
+      </a>
+
+      <!-- iPhone 16 Pro -->
+      <a class="karo" href="https://www.behance.net/gallery/249217201/Student-project-iPhone-16-pro" target="_blank" rel="noopener">
+        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="400" height="400" fill="#10122b"/>
+          <rect x="145" y="70" width="110" height="230" rx="26" fill="none" stroke="#5a5d9e" stroke-width="2.5"/>
+          <rect x="158" y="88" width="38" height="38" rx="11" fill="none" stroke="#5a5d9e" stroke-width="2"/>
+          <circle class="nabiz" cx="177" cy="107" r="7" fill="#b984a8"/>
+          <g class="suzul" stroke="#8f86c4" stroke-width="1.6" fill="none" opacity=".85">
+            <path d="M285 120 q26 -18 40 2 q-16 6 -40 -2 z"/>
+            <path d="M300 210 c14 -10 34 -6 38 8 c-14 6 -30 2 -38 -8 z"/>
+            <path d="M290 300 q22 -14 40 0 q-8 14 -24 12 q-12 -2 -16 -12 z"/>
+          </g>
+          <text x="200" y="356" text-anchor="middle" fill="#a7a9bc" font-family="Space Mono,monospace" font-size="15" letter-spacing="6">iPHONE 16 PRO</text>
+        </svg>
+        <span class="tur">reklam kampanyası</span>
+        <span class="ortu"><h2>iPhone 16 Pro</h2><span class="gor">— görüntüle —</span></span>
+      </a>
+
+      <!-- Cappadox -->
+      <a class="karo" href="https://www.behance.net/gallery/250891757/cappadox" target="_blank" rel="noopener">
+        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="400" height="400" fill="#0d0f22"/>
+          <g class="yavas-don" style="transform-origin:200px 170px">
+            <g fill="none" stroke="#b984a8" stroke-width="1.4" opacity=".8">
+              <circle cx="200" cy="170" r="40"  stroke-dasharray="52 200"/>
+              <circle cx="200" cy="170" r="70"  stroke-dasharray="90 350" stroke="#8f86c4"/>
+              <circle cx="200" cy="170" r="100" stroke-dasharray="120 510"/>
+              <circle cx="200" cy="170" r="130" stroke-dasharray="150 670" stroke="#5a5d9e"/>
+            </g>
+          </g>
+          <g fill="#1c2040">
+            <path d="M60 400 L95 268 L130 400 Z"/>
+            <path d="M150 400 L200 230 L250 400 Z"/>
+            <path d="M265 400 L305 280 L345 400 Z"/>
+          </g>
+          <text x="200" y="372" text-anchor="middle" fill="#a7a9bc" font-family="Space Mono,monospace" font-size="15" letter-spacing="8">CAPPADOX '25</text>
+        </svg>
+        <span class="tur">festival kampanyası</span>
+        <span class="ortu"><h2>Cappadox — Değişen Gökler</h2><span class="gor">— görüntüle —</span></span>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ============ HAKKINDA ============ -->
+  <section id="hakkinda">
+    <div class="bilgi">
+      <h1>Burcu Örer, marka ve hareket odaklı işler üreten bir <em>görsel iletişim tasarımcısı</em> adayı.</h1>
+      <p>Işık Üniversitesi Görsel İletişim Tasarımı bölümünde okuyorum. Marka kimliğinden reklam kampanyalarına, 3D animasyondan 360° VR deneyimlerine uzanan projelerde çalışıyorum; işlerimi Blender, Figma ve Adobe araçlarıyla üretiyorum. Koyu, sönük paletler ve vaporwave estetiği görsel dilimin bir parçası.</p>
+      <div class="liste">
+        <div><span class="etiket">e-posta&nbsp;&nbsp;</span><a href="mailto:burcu.orer@hotmail.com">burcu.orer@hotmail.com</a></div>
+        <div><span class="etiket">behance&nbsp;</span><a href="https://www.behance.net/burcurer1" target="_blank" rel="noopener">behance.net/burcurer1</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ARŞİV ============ -->
+  <section id="arsiv">
+    <div class="arsiv">
+      <ol>
+        <li><a href="https://www.behance.net/gallery/251241089/360-VR-Project-Great-Gig-In-The-Sky-(Pink-Floyd)" target="_blank" rel="noopener"><span class="ad">Marble Skies — 360° VR Vaporwave</span><span class="yil">2026</span></a></li>
+        <li><a href="https://www.behance.net/gallery/250768467/negatif" target="_blank" rel="noopener"><span class="ad">Negatif Tattoo — Marka Kimliği</span><span class="yil">2026</span></a></li>
+        <li><a href="https://www.behance.net/gallery/250891757/cappadox" target="_blank" rel="noopener"><span class="ad">Cappadox 2025 — Değişen Gökler</span><span class="yil">2025</span></a></li>
+        <li><a href="https://www.behance.net/gallery/249217201/Student-project-iPhone-16-pro" target="_blank" rel="noopener"><span class="ad">iPhone 16 Pro — Reklam Kampanyası</span><span class="yil">2025</span></a></li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Burcu Örer<span>︴</span><a href="mailto:burcu.orer@hotmail.com">burcu.orer@hotmail.com</a><span>︴</span>© 2026<span>︴</span>📍 İstanbul
+</footer>
+
+<script>
+  const linkler=document.querySelectorAll('[data-hedef]');
+  const bolumler=document.querySelectorAll('main section');
+  function ac(id){
+    bolumler.forEach(b=>b.classList.toggle('acik',b.id===id));
+    document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('aktif',a.dataset.hedef===id));
+  }
+  linkler.forEach(l=>l.addEventListener('click',e=>{e.preventDefault();ac(l.dataset.hedef);history.replaceState(null,'','#'+l.dataset.hedef);}));
+  if(location.hash){const id=location.hash.slice(1);if(document.getElementById(id))ac(id)}
+</script>
+
+</body>
+</html>
