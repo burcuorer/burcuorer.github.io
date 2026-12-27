@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>ZAR Ses Festivali</title>
+<meta name="claude:search" content="ZAR adlı kurgusal bir ses festivalinin görsel dünyası. Ekrandaki renkli kum, çalan müziğe göre şekil alır; izleyici üç geceden birini açar, kuma dokunur, kendi şarkısını yükler ve o andan bir afiş çıkarır. Sese tepki veren görsel, Chladni desenleri, festival kimliği, afiş serisi.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="stil.css"></head>
+<body data-gece="zar">
+<main>
+<section id="sahne" aria-label="Canlı görsel">
+  <div class="alan">
+  <canvas id="kum" role="img" aria-label="Kum taneleri festivalin adını yazıyor, müzik başlayınca desenlere dönüşüyor"></canvas>
+  <h1 class="gizli">ZAR Ses Festivali</h1>
+  <p class="ust"><span>Ses festivali</span><span>11, 12, 13 Haziran 2027, İstanbul</span></p>
+  <p id="durum" role="status"></p>
+  </div>
+  <div class="masa">
+    <div class="geceler" role="group" aria-label="Gece seç ve dinle">
+      <button data-g="deri"><b>Deri</b><i>Cuma</i></button><button data-g="tel"><b>Tel</b><i>Cumartesi</i></button><button data-g="nefes"><b>Nefes</b><i>Pazar</i></button>
+    </div>
+    <div class="arac">
+      <button id="dur" hidden>Durdur</button>
+      <label class="dugme" for="dosya">Kendi şarkını ver</label><input id="dosya" type="file" accept="audio/*">
+      <button id="mik">Mikrofonu aç</button>
+      <button id="al">Afişini çıkar</button>
+    </div>
+  </div>
+</section>
+<section class="nasil">
+  <h2>Kum, sesin nereye bastığını gösterir</h2>
+  <p class="giris">Titreşen bir yüzeye kum serpersen, taneler titremeyen çizgilere kaçar. ZAR’ın kimliği bu olaydan çıkıyor: davulun zarı, kulağın zarı ve ekran aynı şeyi yapıyor.</p>
+  <dl>
+    <div><dt>Bas</dt><dd>Her güçlü vuruş ilk kumu yeni bir desene geçirir.</dd></div>
+    <div><dt>Tiz</dt><dd>İkinci rengi oynatır. Zil ve tel sesi arttıkça desen incelir.</dd></div>
+    <div><dt>Sessizlik</dt><dd>Taneler geri döner ve gecenin adını yazar.</dd></div>
+    <div><dt>Dokunuş</dt><dd>Kuma vur: davul çalar, halka yayılır. Ortası pes, kenarı tizdir.</dd></div>
+  </dl>
+</section>
+<section class="afisler">
+  <h2>Dört afiş, tek kural</h2>
+  <p>Her gecenin sazı kendi desenini çiziyor. Deri dairesel, Tel dalgalı, Nefes ise neyin yedi deliğinden yayılan halkalar.</p>
+  <div class="ray" tabindex="0" aria-label="Afişler"></div>
+  <div class="oklar"><button id="geri">Önceki</button><button id="ileri">Sonraki</button></div>
+</section>
+<section class="biletler">
+  <h2>Üç gece, üç bilet</h2>
+  <div class="yigin"></div>
+</section>
+</main>
+<footer><b>ZAR</b><p>Konsept proje, Burcu Örer. Festival kurgudur; tarih ve program örnektir. Müzikler bu iş için sıfırdan sentezlendi.</p></footer>
+<dialog id="pencere" aria-label="Senin afişin"><img alt="O andaki desenden çıkan afiş"><div><p>Bu desen çalan sesin o anından çıktı.</p><button id="indir">İndir</button><button id="kapat">Kapat</button></div></dialog>
+<script type="module" src="js/sayfa.js"></script>
+</body></html>

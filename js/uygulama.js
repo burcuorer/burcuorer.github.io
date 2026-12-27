@@ -19,7 +19,7 @@ const ISLER = [
     metin: 'Çalışma alanları rafta duran deri ciltler. Üzerine gelince kitap raftan çıkıyor, tıklayınca büyüyüp sayfanın başlığına dönüşüyor. Kitap seçme fikri bana ait, özgün bir etkileşim.' },
   { ad: 'The Great Gig in the Sky', tur: '360° VR animasyon, mezuniyet projesi', oran: 1.72, medya: ['vr-sun', 'vr-pan', 'vr-tunnel'], ek: ['vr-robot', 1.5], link: 'https://www.behance.net/gallery/251241089/360-VR-Project-Great-Gig-In-The-Sky-(Pink-Floyd)', git: 'Behance’te aç',
     metin: 'Pink Floyd’un parçası için Blender’da üretilmiş, müziğe tepki veren bir dünya.', oyun: 0 },
-  { ad: 'ZAR Ses Festivali', tur: 'Festival kimliği, konsept proje', oran: 1.78, medya: ['zar.mp4', 'zar-afis'], ek: ['zar', .714], link: 'https://claude.ai/artifact/EeHBMX2vJ1kPGgmGLRfDct', git: 'Canlı sayfayı aç',
+  { ad: 'ZAR Ses Festivali', tur: 'Festival kimliği, konsept proje', oran: 1.78, medya: ['zar.mp4', 'zar-afis'], ek: ['zar', .714], link: 'zar/', git: 'Canlı sayfayı aç',
     metin: 'Ses, renkli kumu titretip desen çizdiriyor. TouchDesigner sahnesi, canlı sayfa ve dört afiş aynı kuraldan çıkıyor. Festival kurgudur.', hikaye: 'h-zar' },
   { ad: 'Hidroksil filmi', tur: 'CGI ürün filmi, 20 saniye', oran: 1.78, medya: ['hidroksil.mp4'], ek: ['w-f1', 1.78], link: 'https://burcuorer.github.io/wellisair-turkiye/', git: 'Wellisair sitesini aç',
     metin: 'İlk filmde cihaz yanlış modellenmişti. Sahneleri ürünün gerçek 3B modeliyle yeniden kurduk. Molekülün kirleticiyi nasıl parçaladığını sözsüz anlatıyor.', hikaye: 'h-well' },
