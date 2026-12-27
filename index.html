@@ -1,337 +1,165 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
 <title>Burcu Örer</title>
-<meta name="description" content="Burcu Örer — görsel iletişim tasarımcısı; marka kimliği, kampanya, sosyal medya içeriği ve hareketli grafik üretiyor.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&family=Space+Grotesk:wght@300;400;500&family=Space+Mono&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --gece:#0d0f1e;        /* zemin — koyu lacivert */
-    --gece-2:#12152b;      /* karo zemini */
-    --kagit:#e8e7ef;       /* başlıklar */
-    --sis:#a7a9bc;         /* gövde metni */
-    --cizgi:#23263f;       /* hatlar */
-    --vapor:#b984a8;       /* sönük pembe vurgu */
-    --indigo:#5a5d9e;      /* sönük indigo vurgu */
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    background:var(--gece);
-    color:var(--sis);
-    font-family:'Space Grotesk',sans-serif;
-    font-weight:300;
-    -webkit-font-smoothing:antialiased;
-    min-height:100vh;
-    display:flex;
-    flex-direction:column;
-  }
-  a{color:inherit;text-decoration:none}
-
-  /* ---------- üst bölüm ---------- */
-  header{
-    max-width:1080px;margin:0 auto;width:100%;
-    padding:48px 32px 24px;
-    display:flex;flex-direction:column;align-items:center;gap:28px;
-  }
-  .monogram{
-    font-family:'Syne',sans-serif;font-weight:700;font-size:28px;
-    color:var(--kagit);letter-spacing:.02em;line-height:1;
-    position:relative;
-  }
-  .monogram em{font-style:normal;color:var(--vapor)}
-  nav{display:flex;gap:36px}
-  nav a{
-    font-family:'Space Mono',monospace;font-size:13px;letter-spacing:.12em;
-    text-transform:lowercase;color:var(--sis);
-    padding:4px 2px;border-bottom:1px solid transparent;
-    transition:color .25s,border-color .25s;
-  }
-  nav a:hover,nav a:focus-visible{color:var(--kagit)}
-  nav a.aktif{color:var(--kagit);border-bottom-color:var(--vapor)}
-  nav a:focus-visible{outline:1px solid var(--vapor);outline-offset:4px}
-
-  main{flex:1;max-width:1080px;margin:0 auto;width:100%;padding:24px 32px 72px}
-  section{display:none;animation:belir .5s ease}
-  section.acik{display:block}
-  @keyframes belir{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-
-  /* ---------- işler: karo ızgarası ---------- */
-  .izgara{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-  .karo{
-    position:relative;display:block;aspect-ratio:1/1;overflow:hidden;
-    background:var(--gece-2);border:1px solid var(--cizgi);
-  }
-  .karo svg{width:100%;height:100%;display:block}
-  .karo .ortu{
-    position:absolute;inset:0;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;gap:10px;text-align:center;
-    background:rgba(13,15,30,.72);opacity:0;transition:opacity .35s ease;
-    padding:24px;
-  }
-  .karo:hover .ortu,.karo:focus-visible .ortu{opacity:1}
-  .karo:focus-visible{outline:1px solid var(--vapor);outline-offset:3px}
-  .karo h2{
-    font-family:'Syne',sans-serif;font-weight:600;font-size:clamp(20px,2.6vw,28px);
-    color:var(--kagit);letter-spacing:.01em;
-  }
-  .karo .gor{
-    font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.22em;
-    color:var(--vapor);
-  }
-  .karo .tur{
-    position:absolute;left:14px;bottom:12px;
-    font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;
-    color:var(--sis);opacity:.7;
-  }
-
-  .is p{font-size:15px;line-height:1.65;margin-top:14px}
-  .is p strong{display:block;font-family:'Syne',sans-serif;font-weight:600;font-size:18px;color:var(--kagit);margin-bottom:4px}
-  .is p small{display:block;font-family:'Space Mono',monospace;font-size:12px;color:var(--vapor);margin-top:6px}
-
-  /* karo görselleri — kendi kapak GIF'lerinle değiştirilebilir */
-  .yavas-don{transform-origin:center;animation:don 90s linear infinite}
-  @keyframes don{to{transform:rotate(360deg)}}
-  .nabiz{animation:nabiz 5s ease-in-out infinite}
-  @keyframes nabiz{0%,100%{opacity:.55}50%{opacity:1}}
-  .suzul{animation:suzul 7s ease-in-out infinite}
-  @keyframes suzul{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-  @media (prefers-reduced-motion:reduce){
-    .yavas-don,.nabiz,.suzul{animation:none}
-    section{animation:none}
-  }
-
-  /* ---------- hakkında ---------- */
-  .bilgi{max-width:640px;margin:24px auto 0;display:flex;flex-direction:column;gap:24px}
-  .bilgi h1{
-    font-family:'Syne',sans-serif;font-weight:600;font-size:clamp(26px,4vw,38px);
-    color:var(--kagit);line-height:1.25;
-  }
-  .bilgi h1 em{font-style:normal;color:var(--vapor)}
-  .bilgi .foto{width:200px;aspect-ratio:4/5;object-fit:cover;object-position:top;border:1px solid var(--cizgi);display:block}
-  .bilgi p{font-size:16.5px;line-height:1.75}
-  .bilgi .liste{
-    border-top:1px solid var(--cizgi);padding-top:20px;
-    display:flex;flex-direction:column;gap:10px;
-    font-family:'Space Mono',monospace;font-size:13px;letter-spacing:.06em;
-  }
-  .bilgi .liste a{color:var(--kagit);border-bottom:1px solid var(--cizgi);transition:border-color .25s}
-  .bilgi .liste a:hover{border-bottom-color:var(--vapor)}
-  .etiket{color:var(--indigo)}
-
-  /* ---------- arşiv ---------- */
-  .arsiv{max-width:720px;margin:24px auto 0}
-  .arsiv ol{list-style:none;counter-reset:is}
-  .arsiv li{counter-increment:is;border-bottom:1px solid var(--cizgi)}
-  .arsiv li a{
-    display:flex;align-items:baseline;gap:20px;padding:20px 4px;
-    transition:padding-left .25s;
-  }
-  .arsiv li a:hover{padding-left:14px}
-  .arsiv li a::before{
-    content:counter(is,decimal-leading-zero);
-    font-family:'Space Mono',monospace;font-size:12px;color:var(--indigo);
-  }
-  .arsiv .ad{font-family:'Syne',sans-serif;font-weight:500;font-size:19px;color:var(--kagit);flex:1}
-  .arsiv .yil{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.1em;color:var(--sis)}
-
-  /* ---------- alt bölüm ---------- */
-  footer{
-    border-top:1px solid var(--cizgi);
-    padding:26px 32px;text-align:center;
-    font-family:'Space Mono',monospace;font-size:12.5px;letter-spacing:.06em;
-    color:var(--sis);
-  }
-  footer span{color:var(--indigo);padding:0 10px}
-  footer a{border-bottom:1px solid transparent;transition:color .25s,border-color .25s}
-  footer a:hover{color:var(--kagit);border-bottom-color:var(--vapor)}
-
-  @media (max-width:680px){
-    .izgara{grid-template-columns:1fr;gap:20px}
-    header{padding:36px 20px 16px}
-    main{padding:16px 20px 56px}
-    nav{gap:26px}
-  }
-</style>
+<meta name="claude:search" content="Burcu Örer’in etkileşimli portfolyo sitesi. Vişne çürüğünden siyaha geçen zeminde, imleci bakışıyla izleyen ve saçları rüzgârla savrulan cyber android karakter. Marka kimliği, kampanya, festival, 360° VR animasyon ve web sitesi işleri, sayfa kaydıkça sağdan ve soldan sahneye giriyor; ardından yetenekler, eğitim ve iletişim. Dört filtreli saklı iş oyunu içerir.">
+<meta name="description" content="Burcu Örer, görsel iletişim tasarımcısı. Marka kimliği, kampanya, hareketli grafik, 3B ve web sitesi.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1c0610">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234a0d22'/%3E%3Cg stroke='%23f06a1e' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M16 7v18M8.200 11.500l15.600 9M23.800 11.500l-15.600 9'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="fonts/host-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body>
-
+<div id="akis">
+<div id="sahne">
 <header>
-  <a class="monogram" href="#isler" data-hedef="isler">burcu<em>*</em>örer</a>
-  <nav>
-    <a href="#isler" data-hedef="isler" class="aktif">işler</a>
-    <a href="#hakkinda" data-hedef="hakkinda">hakkında</a>
-    <a href="#arsiv" data-hedef="arsiv">arşiv</a>
-  </nav>
+  <a class="marka" href="#sahne" aria-label="Burcu Örer, başa dön">burcu örer<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9"/></svg></a>
+  <p class="saat"><span>İstanbul</span> <time id="saat"></time></p>
+  <nav><a href="#isler">İşler</a><a href="#yetenekler">Yetenekler</a><a href="#egitim">Eğitim</a></nav>
+  <a class="d koyu ilet" href="#iletisim">İletişime geç</a>
 </header>
+  <h1 id="ad" aria-label="Burcu Örer"><span aria-hidden="true">BURCU</span><span aria-hidden="true">ÖRER</span></h1>
+  <canvas id="tuval" tabindex="-1" role="img" aria-label="Neon küre örgülü, krom çeneli, dantel yakalı siyah zırhlı android. Bakışı imleci izler, saçları rüzgârda savrulur."></canvas>
+  <div class="sol giris"><p class="buyuk">Bakışını tutan tasarım.</p></div>
+  <div class="sag giris">
+    <p>Marka kimliği, kampanya, hareketli grafik ve web siteleri tasarlıyorum. Gezin, bakışı seni izlesin. Basılı tut, üfle.</p>
+    <div class="dugmeler"><a class="d acik" href="#isler">İşleri gör <svg class="i i-arrow-down" viewBox="0 0 256 256" aria-hidden="true"><path d="M208.49,152.49l-72,72a12,12,0,0,1-17,0l-72-72a12,12,0,0,1,17-17L116,187V40a12,12,0,0,1,24,0V187l51.51-51.52a12,12,0,0,1,17,17Z"/></svg></a><button class="d cizgi" id="basla"><svg class="i i-magnifying-glass" viewBox="0 0 256 256" aria-hidden="true"><path d="M232.49,215.51,185,168a92.12,92.12,0,1,0-17,17l47.53,47.54a12,12,0,0,0,17-17ZM44,112a68,68,0,1,1,68,68A68.07,68.07,0,0,1,44,112Z"/></svg> Gizli işleri bul</button></div>
+  </div>
+  <section id="isler" aria-label="İşler"></section>
+  <nav id="ray" aria-label="İşler arasında geç"></nav>
+  <div class="orgu" role="radiogroup" aria-label="Mercek filtresi" id="orgu"></div>
+  <div class="oyun">
+    <p class="ipucu" id="ipucu" role="status" aria-live="polite"></p>
+    <button class="yuv" id="ses" aria-label="Sesi aç" aria-pressed="false"><svg class="i i-speaker-slash" viewBox="0 0 256 256" aria-hidden="true"><path d="M56.88,31.93A12,12,0,1,0,39.12,48.07L64.51,76H32A20,20,0,0,0,12,96v64a20,20,0,0,0,20,20H75.88l68.75,53.47A12,12,0,0,0,164,224V185.44l35.12,38.63a12,12,0,0,0,17.76-16.14ZM36,100H68v56H36Zm104,99.46L92,162.13V106.24L140,159Zm-31-134a12,12,0,0,1,2.11-16.84l33.51-26.07A12,12,0,0,1,164,32V94.94a12,12,0,0,1-24,0V56.54l-14.15,11A12,12,0,0,1,109,65.44Zm74,49.35a12,12,0,0,1,18-15.85,44,44,0,0,1,5.55,50.21,12,12,0,0,1-21-11.55A19.67,19.67,0,0,0,188,128,20,20,0,0,0,183,114.79ZM252,128a84.18,84.18,0,0,1-19.11,53.35,12,12,0,1,1-18.53-15.25A60,60,0,0,0,212.73,88a12,12,0,1,1,17.88-16A83.87,83.87,0,0,1,252,128Z"/></svg><svg class="i i-speaker-high" viewBox="0 0 256 256" aria-hidden="true"><path d="M157.27,21.22a12,12,0,0,0-12.64,1.31L75.88,76H32A20,20,0,0,0,12,96v64a20,20,0,0,0,20,20H75.88l68.75,53.47A12,12,0,0,0,164,224V32A12,12,0,0,0,157.27,21.22ZM36,100H68v56H36Zm104,99.46L92,162.13V93.87l48-37.33ZM212,128a44,44,0,0,1-11,29.11,12,12,0,1,1-18-15.88,20,20,0,0,0,0-26.43,12,12,0,0,1,18-15.86A43.94,43.94,0,0,1,212,128Zm40,0a83.87,83.87,0,0,1-21.39,56,12,12,0,0,1-17.89-16,60,60,0,0,0,0-80,12,12,0,1,1,17.88-16A83.87,83.87,0,0,1,252,128Z"/></svg></button>
+    <button class="yuv" id="foto" aria-label="Filtreli kare çek"><svg class="i i-camera" viewBox="0 0 256 256" aria-hidden="true"><path d="M208,52H182.42L170,33.34A12,12,0,0,0,160,28H96a12,12,0,0,0-10,5.34L73.57,52H48A28,28,0,0,0,20,80V192a28,28,0,0,0,28,28H208a28,28,0,0,0,28-28V80A28,28,0,0,0,208,52Zm4,140a4,4,0,0,1-4,4H48a4,4,0,0,1-4-4V80a4,4,0,0,1,4-4H80a12,12,0,0,0,10-5.34L102.42,52h51.15L166,70.66A12,12,0,0,0,176,76h32a4,4,0,0,1,4,4ZM128,84a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,84Zm0,72a24,24,0,1,1,24-24A24,24,0,0,1,128,156Z"/></svg></button>
+    <button class="yuv" id="cik" aria-label="Oyundan çık"><svg class="i i-x" viewBox="0 0 256 256" aria-hidden="true"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></svg></button>
+  </div>
+  <p class="yuk" id="yuk" role="status">Karakter yükleniyor</p>
+</div>
+</div>
 
 <main>
-
-  <!-- ============ İŞLER ============ -->
-  <section id="isler" class="acik">
-    <div class="izgara">
-
-      <!-- Cappadox -->
-      <div class="is">
-      <a class="karo" href="https://www.behance.net/gallery/250891757/cappadox" target="_blank" rel="noopener">
-        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect width="400" height="400" fill="#0d0f22"/>
-          <g class="yavas-don" style="transform-origin:200px 170px">
-            <g fill="none" stroke="#b984a8" stroke-width="1.4" opacity=".8">
-              <circle cx="200" cy="170" r="40"  stroke-dasharray="52 200"/>
-              <circle cx="200" cy="170" r="70"  stroke-dasharray="90 350" stroke="#8f86c4"/>
-              <circle cx="200" cy="170" r="100" stroke-dasharray="120 510"/>
-              <circle cx="200" cy="170" r="130" stroke-dasharray="150 670" stroke="#5a5d9e"/>
-            </g>
-          </g>
-          <g fill="#1c2040">
-            <path d="M60 400 L95 268 L130 400 Z"/>
-            <path d="M150 400 L200 230 L250 400 Z"/>
-            <path d="M265 400 L305 280 L345 400 Z"/>
-          </g>
-          <text x="200" y="372" text-anchor="middle" fill="#a7a9bc" font-family="Space Mono,monospace" font-size="15" letter-spacing="8">CAPPADOX '25</text>
-        </svg>
-        <span class="tur">kampanya · sosyal medya</span>
-        <span class="ortu"><h2>Cappadox — Değişen Gökler</h2><span class="gor">— görüntüle —</span></span>
-      </a>
-      <p><strong>Cappadox 2025</strong>“Değişen Gökler” temalı festival kampanyası. Afiş, hareketli afiş, etkinlik postları ve Instagram carousel’i.<small>öğrenci projesi</small></p>
-      </div>
-
-      <!-- iPhone 16 Pro -->
-      <div class="is">
-      <a class="karo" href="https://www.behance.net/gallery/249217201/Student-project-iPhone-16-pro" target="_blank" rel="noopener">
-        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect width="400" height="400" fill="#10122b"/>
-          <rect x="145" y="70" width="110" height="230" rx="26" fill="none" stroke="#5a5d9e" stroke-width="2.5"/>
-          <rect x="158" y="88" width="38" height="38" rx="11" fill="none" stroke="#5a5d9e" stroke-width="2"/>
-          <circle class="nabiz" cx="177" cy="107" r="7" fill="#b984a8"/>
-          <g class="suzul" stroke="#8f86c4" stroke-width="1.6" fill="none" opacity=".85">
-            <path d="M285 120 q26 -18 40 2 q-16 6 -40 -2 z"/>
-            <path d="M300 210 c14 -10 34 -6 38 8 c-14 6 -30 2 -38 -8 z"/>
-            <path d="M290 300 q22 -14 40 0 q-8 14 -24 12 q-12 -2 -16 -12 z"/>
-          </g>
-          <text x="200" y="356" text-anchor="middle" fill="#a7a9bc" font-family="Space Mono,monospace" font-size="15" letter-spacing="6">iPHONE 16 PRO</text>
-        </svg>
-        <span class="tur">reklam kampanyası</span>
-        <span class="ortu"><h2>iPhone 16 Pro</h2><span class="gor">— görüntüle —</span></span>
-      </a>
-      <p><strong>iPhone 16 Pro</strong>Üç hayvan metaforuyla reklam kampanyası. Slogan, billboard, dergi ve sosyal medya uygulamaları.<small>öğrenci projesi</small></p>
-      </div>
-
-      <!-- Negatif Tattoo -->
-      <div class="is">
-      <a class="karo" href="https://www.behance.net/gallery/250768467/negatif" target="_blank" rel="noopener">
-        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect width="400" height="400" fill="#0a0a0f"/>
-          <circle cx="160" cy="200" r="110" fill="#e8e7ef"/>
-          <circle class="suzul" cx="248" cy="200" r="110" fill="#0a0a0f"/>
-          <text x="200" y="356" text-anchor="middle" fill="#e8e7ef" font-family="Space Mono,monospace" font-size="20" letter-spacing="10">NEGATİF</text>
-        </svg>
-        <span class="tur">marka kimliği</span>
-        <span class="ortu"><h2>Negatif Tattoo</h2><span class="gor">— görüntüle —</span></span>
-      </a>
-      <p><strong>Negatif Tattoo</strong>Kadıköy’deki dövme stüdyosu için siyah-beyaz marka kimliği.</p>
-      </div>
-
-      <!-- Marble Skies -->
-      <div class="is">
-      <a class="karo" href="https://www.behance.net/gallery/251241089/360-VR-Project-Great-Gig-In-The-Sky-(Pink-Floyd)" target="_blank" rel="noopener">
-        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs>
-            <linearGradient id="gok" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#12152b"/>
-              <stop offset=".55" stop-color="#3a2d55"/>
-              <stop offset="1" stop-color="#6e4a6b"/>
-            </linearGradient>
-            <linearGradient id="gunes" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#c99ab8"/>
-              <stop offset="1" stop-color="#7d6aa3"/>
-            </linearGradient>
-          </defs>
-          <rect width="400" height="400" fill="url(#gok)"/>
-          <circle class="nabiz" cx="200" cy="180" r="86" fill="url(#gunes)"/>
-          <g stroke="#12152b" stroke-width="7">
-            <line x1="100" y1="196" x2="300" y2="196"/>
-            <line x1="106" y1="216" x2="294" y2="216"/>
-            <line x1="118" y1="236" x2="282" y2="236"/>
-            <line x1="140" y1="256" x2="260" y2="256"/>
-          </g>
-          <g stroke="#8f86c4" stroke-width="1" opacity=".5">
-            <line x1="0" y1="300" x2="400" y2="300"/>
-            <line x1="0" y1="322" x2="400" y2="322"/>
-            <line x1="0" y1="352" x2="400" y2="352"/>
-            <line x1="0" y1="392" x2="400" y2="392"/>
-            <line x1="200" y1="290" x2="200" y2="400"/>
-            <line x1="200" y1="290" x2="60" y2="400"/>
-            <line x1="200" y1="290" x2="340" y2="400"/>
-            <line x1="200" y1="290" x2="-80" y2="400"/>
-            <line x1="200" y1="290" x2="480" y2="400"/>
-          </g>
-        </svg>
-        <span class="tur">360° vr · blender</span>
-        <span class="ortu"><h2>Marble Skies</h2><span class="gor">— görüntüle —</span></span>
-      </a>
-      <p><strong>Marble Skies</strong>Blender’da üretilmiş, müziğe tepki veren 360° VR animasyon.<small>mezuniyet projesi</small></p>
-      </div>
-
+  <section id="yetenekler">
+    <h2>Yetenekler</h2>
+    <div class="yet" id="yet"></div>
+  </section>
+  <section id="egitim">
+    <h2>Eğitim</h2>
+    <div class="okul">
+      <div class="kay"><h3>Işık Üniversitesi</h3><p class="kunye">Görsel İletişim Tasarımı, lisans. Tam burslu, 2026</p><p>Cappadox 2025 ve iPhone 16 Pro kampanyaları okul projeleri. Mezuniyet projesi The Great Gig in the Sky, Blender’da üretilmiş ve müziğe tepki veren 360° VR animasyon.</p></div>
+      <div class="kay"><h3>Sertifikalar</h3><p class="kunye">City &amp; Guilds Audio Engineering</p><p>Türk-Alman Üniversitesi, Google ve Canva’dan dijital pazarlama ve sosyal medya, kullanıcı deneyimi tasarımı, proje yönetimi, yapay zekâ ve grafik tasarım sertifikaları. Eğitimlerin içinde SEO, yapay zekâ görünürlüğü, Figma ile prototipleme ve Agile da var.</p></div>
     </div>
   </section>
-
-  <!-- ============ HAKKINDA ============ -->
-  <section id="hakkinda">
-    <div class="bilgi">
-      <img class="foto" src="burcu-orer.jpg" alt="Burcu Örer" width="200" height="250">
-      <h1>Burcu Örer, marka, sosyal medya ve hareket odaklı işler üreten bir <em>görsel iletişim tasarımcısı</em>.</h1>
-      <p>Doğuş Yayın Grubu’nda 9 yıl kurumsal tarafta çalıştım; bunun 2 yılında Star TV, NTV ve puhutv için Instagram ve X içerikleri ürettim. Bugün marka kimliği, kampanya, sosyal medya içeriği ve hareketli grafik üretiyorum.</p>
-      <p>Işık Üniversitesi Görsel İletişim Tasarımı bölümünden 2026’da mezun oldum. İşlerimi Blender, Figma ve Adobe araçlarıyla üretiyorum.</p>
-      <div class="liste">
-        <div class="etiket">sertifikalar</div>
-        <div>Dijital Pazarlama ve Sosyal Medya Uzmanlığı, Türk-Alman Üniversitesi, 2026</div>
-        <div>Google AI Profesyonel Sertifikası, 2026</div>
-        <div>Google UX Design, 2026</div>
-        <div>Google Project Management, 2026</div>
-        <div>Canva Design Fundamentals, 2026</div>
-      </div>
-      <div class="liste">
-        <div><span class="etiket">e-posta&nbsp;&nbsp;</span><a href="mailto:burcu.orer@hotmail.com">burcu.orer@hotmail.com</a></div>
-        <div><span class="etiket">behance&nbsp;</span><a href="https://www.behance.net/burcurer1" target="_blank" rel="noopener">behance.net/burcurer1</a></div>
-        <div><span class="etiket">linkedin&nbsp;</span><a href="https://www.linkedin.com/in/burcu-orer271/" target="_blank" rel="noopener">linkedin.com/in/burcu-orer271</a></div>
-      </div>
-    </div>
+  <section id="iletisim">
+    <h2>Birlikte çalışalım</h2>
+    <a class="posta" href="mailto:burcu.orer@hotmail.com">burcu.orer@hotmail.com</a>
+    <div class="dugmeler"><a class="d koyu" href="https://www.behance.net/burcurer1" target="_blank" rel="noopener">Behance <svg class="i i-arrow-up-right" viewBox="0 0 256 256" aria-hidden="true"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg></a><a class="d koyu" href="https://www.linkedin.com/in/burcu-orer271" target="_blank" rel="noopener">LinkedIn <svg class="i i-arrow-up-right" viewBox="0 0 256 256" aria-hidden="true"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg></a></div>
+    <footer>© 2026 Burcu Örer, İstanbul</footer>
   </section>
-
-  <!-- ============ ARŞİV ============ -->
-  <section id="arsiv">
-    <div class="arsiv">
-      <ol>
-        <li><a href="https://www.behance.net/gallery/250891757/cappadox" target="_blank" rel="noopener"><span class="ad">Cappadox 2025 — Değişen Gökler</span><span class="yil">2025</span></a></li>
-        <li><a href="https://www.behance.net/gallery/249217201/Student-project-iPhone-16-pro" target="_blank" rel="noopener"><span class="ad">iPhone 16 Pro — Reklam Kampanyası</span><span class="yil">2025</span></a></li>
-        <li><a href="https://www.behance.net/gallery/250768467/negatif" target="_blank" rel="noopener"><span class="ad">Negatif Tattoo — Marka Kimliği</span><span class="yil">2026</span></a></li>
-        <li><a href="https://www.behance.net/gallery/251241089/360-VR-Project-Great-Gig-In-The-Sky-(Pink-Floyd)" target="_blank" rel="noopener"><span class="ad">Marble Skies — 360° VR Vaporwave</span><span class="yil">2026</span></a></li>
-      </ol>
-    </div>
-  </section>
-
 </main>
 
-<footer>
-  Burcu Örer<span>︴</span><a href="mailto:burcu.orer@hotmail.com">burcu.orer@hotmail.com</a><span>︴</span>© 2026<span>︴</span>📍 İstanbul
-</footer>
-
-<script>
-  const linkler=document.querySelectorAll('[data-hedef]');
-  const bolumler=document.querySelectorAll('main section');
-  function ac(id){
-    bolumler.forEach(b=>b.classList.toggle('acik',b.id===id));
-    document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('aktif',a.dataset.hedef===id));
-  }
-  linkler.forEach(l=>l.addEventListener('click',e=>{e.preventDefault();ac(l.dataset.hedef);history.replaceState(null,'','#'+l.dataset.hedef);}));
-  if(location.hash){const id=location.hash.slice(1);if(document.getElementById(id))ac(id)}
-</script>
-
+<dialog id="kart" aria-labelledby="kartAd"><button class="yuv kapat" data-kapat aria-label="Kapat"><svg class="i i-x" viewBox="0 0 256 256" aria-hidden="true"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></svg></button>
+  <img id="kartImg" alt=""><div><h2 id="kartAd"></h2><p id="kartMetin"></p><div class="dugmeler"><a class="d acik" id="kartLink" target="_blank" rel="noopener">Behance’te aç <svg class="i i-arrow-up-right" viewBox="0 0 256 256" aria-hidden="true"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg></a><button class="d cizgi" data-kapat>Aramaya dön</button></div></div></dialog>
+<dialog class="hikaye" id="h-zar" aria-labelledby="h-zar-ad"><button class="yuv kapat" data-kapat aria-label="Kapat"><svg class="i i-x" viewBox="0 0 256 256" aria-hidden="true"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></svg></button>
+  <video data-src="video/zar.mp4" muted loop playsinline preload="none" aria-label="Üç gecenin kum desenleri, TouchDesigner kaydı"></video>
+  <article>
+    <h2 id="h-zar-ad">ZAR nasıl ortaya çıktı?</h2>
+    <p class="on">Konsept proje. Festival kurgu, 11, 12, 13 Haziran 2027 tarihi örnek. Buradaki kararlar ve araçlar gerçek.</p>
+    <h3>Çıkış noktası</h3>
+    <p>Sese tepki veren görüntüleri seviyorum ve bir festivalin görsel dünyasını bunun üzerine kurmak istedim. Hedef, afişte de ekranda da görünen şeyin sesin kendi izi olmasıydı.</p>
+    <h3>Neden kum?</h3>
+    <p>Titreşen bir yüzeye kum serpince taneler titremeyen çizgilere kaçar. Bu gerçek bir deney, adı Chladni desenleri. Sesin zaten kendi çizimi olduğu için ona dışarıdan bir süs eklemek gerekmedi.</p>
+    <p>Ad da aynı yerden geldi: davulun zarı ve kulağın zarı. İkisi de sesi titreşerek taşıyor.</p>
+    <h3>Neden üç gece?</h3>
+    <p>Her çalgı ailesi yüzeyi başka türlü titretiyor. Geceleri bu farka göre ayırdık. Böylece her gecenin deseni kendi sesinden çıktı.</p>
+    <div class="uc">
+      <figure><img data-src="img/zar-deri.webp" alt="Kırmızı zeminde dairesel kum deseni"><figcaption><b>Deri</b> Vurmalılar. Yuvarlak davul derisi gibi daire ve ışın çiziyor.</figcaption></figure>
+      <figure><img data-src="img/zar-tel.webp" alt="Mavi zeminde dalgalı kum çizgileri"><figcaption><b>Tel</b> Telliler. Yan yana gerilmiş tellerin durağan dalgası.</figcaption></figure>
+      <figure><img data-src="img/zar-nefes.webp" alt="Lila zeminde iç içe halkalar"><figcaption><b>Nefes</b> Üflemeliler. Neyin yedi deliğinden yayılan halkalar.</figcaption></figure>
+    </div>
+    <h3>Görüntünün kuralı</h3>
+    <p>Baslar ana kumu, tizler ikinci rengi hareket ettiriyor. Ses susunca taneler geri dönüp gecenin adını yazıyor. Yazı ayrı bir katman olarak üste konmadı, aynı kumdan oluşuyor.</p>
+    <figure><img data-src="img/zar-sus.webp" alt="Kum taneleri TEL yazısını oluşturuyor"><figcaption>Sessiz an: ikinci renk TEL yazısında toplanıyor.</figcaption></figure>
+    <h3>Süreç</h3>
+    <ol>
+      <li><b>Önce ses.</b> Desen sesten çıkacağı için üç gecenin müziği ilk yapıldı. Hazır örnek kullanılmadı, hepsi kodla sıfırdan sentezlendi. Davul sesi, gerçek bir dairesel zarın titreşim oranlarını kullanıyor.</li>
+      <li><b>Sonra kum.</b> Yüz binlerce tane, o anki sesin titreşim çizgilerine doğru itiliyor.</li>
+      <li><b>Afişler.</b> Aynı kum motorundan dört afiş çıktı: biri ana afiş, üçü gecelerin. Zemin rengi geceyi ayırıyor. Anybody yazı tipi, harf genişliği değişebildiği için kadrajı dolduruyor.</li>
+      <li><b>Canlı sayfa.</b> Ziyaretçi kuma dokunabiliyor, kendi şarkısını yükleyebiliyor ve o anki desenden kendi afişini alabiliyor.</li>
+      <li><b>TouchDesigner.</b> Aynı sistem sahne ekranı için yeniden kuruldu ve üç gece sesli olarak kaydedildi. Ücretsiz sürüm görüntüyü 1280 pikselle sınırladığı için kayıt bu ölçüde.</li>
+    </ol>
+    <figure><img class="serit" data-src="img/zar-afis.webp" alt="Deri, Tel ve Nefes gecelerinin afişleri yan yana"><figcaption>Üç gecenin afişleri.</figcaption></figure>
+    <h3>Kim ne yaptı?</h3>
+    <p>Sese tepki veren festival yönünü ben seçtim, adı ve renkleri ben onayladım. Fikri geliştirirken, kodu, müziği ve afişleri üretirken Claude ile çalıştım.</p>
+    <div class="dugmeler"><a class="d acik" href="https://claude.ai/artifact/EeHBMX2vJ1kPGgmGLRfDct" target="_blank" rel="noopener">Canlı sayfayı aç <svg class="i i-arrow-up-right" viewBox="0 0 256 256" aria-hidden="true"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg></a><button class="d cizgi" data-kapat>İşlere dön</button></div>
+  </article></dialog>
+<dialog class="hikaye" id="h-well" aria-labelledby="h-well-ad"><button class="yuv kapat" data-kapat aria-label="Kapat"><svg class="i i-x" viewBox="0 0 256 256" aria-hidden="true"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></svg></button>
+  <video data-src="video/hidroksil.mp4" muted loop playsinline preload="none" aria-label="Hidroksil filmi"></video>
+  <article>
+    <h2 id="h-well-ad">Yanlış modeli düzeltmek</h2>
+    <p class="on">Wellisair Türkiye: ürün filmi, 3B modeller ve etkileşimli satış sitesi. Site prototip, fiyatlar örnek.</p>
+    <h3>Filmdeki hata</h3>
+    <p>Hidroksil havada göze görünmüyor. Yaptığı işi sözsüz bir filmle anlattık: cihaz üretiyor, molekül yayılıyor, kirleticiyi parçalıyor. İlk filmin sahneleri yapay zekâ ile üretilmişti.</p>
+    <p>O filmdeki cihaz gerçek Wellisair değildi. Üst panel, arkası boş bir tutamağın üstünde duruyordu. Gerçek üründe panel kapalı gövdenin içine gömülü. Bir satış sitesinde cihaz, kutudan çıkacak cihazla aynı görünmeli.</p>
+    <p>Cihazın göründüğü sahneleri ürünün 3B modeliyle baştan kurduk. Molekülün kirleticiyi parçaladığı bölüm ilk filmden kaldı.</p>
+    <div class="uc">
+      <figure><img data-src="img/w-f1.webp" alt="Cihazdan yayılan hidroksil molekülleri"><figcaption><b>Üret ve yayıl</b></figcaption></figure>
+      <figure><img data-src="img/w-f2.webp" alt="Molekül kirleticiyi parçalıyor"><figcaption><b>Parçala</b></figcaption></figure>
+      <figure><img data-src="img/w-f3.webp" alt="Cihazın çevresinde dönen hidroksil molekülleri"><figcaption><b>Gerçek ürün</b></figcaption></figure>
+    </div>
+    <h3>Neden Blender?</h3>
+    <p>Yapay zekâ ürünün panelini, logosunu ve oranlarını her seferinde biraz farklı çizebiliyor. Bu yüzden 3B modeller ve yerleştirmeler Blender’da yapıldı. Model bir kez doğru kurulunca her açıda aynı cihaz görünüyor.</p>
+    <figure><img data-src="img/w-tel.webp" alt="Wellisair, Nuvohla Room ve Nuvohla Lift modelleri; sağ yarılarında tel kafes görünüyor"><figcaption>Wellisair, Nuvohla Room ve Nuvohla Lift. Sağ yarılar modelin tel kafesi.</figcaption></figure>
+    <p>Modeller firmanın ürün fotoğraflarından çıkarıldı. Logo, ışık çubuğu ve göstergeler fotoğraftan alındı. Fotoğrafı olmayan arka yüzleri uydurmadık, düz bıraktık.</p>
+    <h3>Odanı tara</h3>
+    <p>Alıcının asıl sorusu şu: hangi cihazı, kaç tane? Ziyaretçi odasını ve metrekaresini seçiyor, oda 3B çiziliyor, bir ışık düzlemi odayı tarıyor. Kaç cihaz gerektiği ve maliyet hemen çıkıyor.</p>
+    <p>İlk sürümde plan düzdü. Kapsama alanı daha iyi anlaşılsın diye 3B yaptık.</p>
+    <figure><img data-src="img/wa-tara.webp" alt="Odanı tara bölümü"><figcaption>Odanı tara: 3B oda ve sonuç kartı.</figcaption></figure>
+    <h3>Kim ne yaptı?</h3>
+    <p>Etkileşimli tasarım ve bu film bana ait. Kodu Claude ile yazdım. Sitedeki diğer ürün videoları üreticinin.</p>
+    <div class="dugmeler"><a class="d acik" href="https://burcuorer.github.io/wellisair-turkiye/" target="_blank" rel="noopener">Siteyi aç <svg class="i i-arrow-up-right" viewBox="0 0 256 256" aria-hidden="true"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg></a><button class="d cizgi" data-kapat>İşlere dön</button></div>
+  </article></dialog>
+<dialog class="hikaye" id="h-intra" aria-labelledby="h-intra-ad"><button class="yuv kapat" data-kapat aria-label="Kapat"><svg class="i i-x" viewBox="0 0 256 256" aria-hidden="true"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></svg></button>
+  <video data-src="video/hucre.mp4" muted loop playsinline preload="none" aria-label="Intrafarma ana sayfasındaki 3B hücre animasyonu"></video>
+  <article>
+    <h2 id="h-intra-ad">Bir hücreyle anlatmak</h2>
+    <p class="on">Intrafarma: kurumsal sitenin yenilenmesi. Müşteri onayında.</p>
+    <h3>Neden hücre?</h3>
+    <p>Firma rejeneratif tıp alanında çalışıyor ve işin temelinde hücrelerin birbiriyle konuşması var. Bunu uzun bir metinle anlatmak yerine ana sayfaya canlı bir 3B hücre koyduk. Ziyaretçi konuyu okumadan önce görüyor.</p>
+    <h3>Dokununca ne oluyor?</h3>
+    <p>Hücre kendi halinde yavaşça dönüyor, organellerin adları yanında yazıyor. Düğmeye basınca yaklaşık 24 saniyelik bir hikâye başlıyor.</p>
+    <div class="uc">
+      <figure><img data-src="img/h-1.webp" alt="Hücre eksozom salgılıyor"><figcaption><b>Salgılanma</b> Hücre küçük kesecikler bırakıyor.</figcaption></figure>
+      <figure><img data-src="img/h-2.webp" alt="Yakından eksozom ve içindekiler"><figcaption><b>Eksozom</b> Biri yaklaşıyor, içindeki protein ve mRNA görünüyor.</figcaption></figure>
+      <figure><img data-src="img/h-3.webp" alt="Eksozom ikinci hücreye ulaşıyor"><figcaption><b>Transfer</b> İkinci hücreye ulaşıyor, mesaj iletiliyor.</figcaption></figure>
+    </div>
+    <h3 id="h-mitoz">Hücre bölünüyor, Pro alan açılıyor</h3>
+    <p>Sitenin iki yüzü var: herkese açık kurumsal site ve sağlık profesyonellerine özel Pro alan. İkisinin arasını sıradan bir sayfa geçişi değil, mitoz bölünme bağlıyor.</p>
+    <figure><video data-src="video/mitoz.mp4" muted loop playsinline preload="none" aria-label="Hücrenin ikiye bölünmesi ve Pro alanın açılması"></video><figcaption>Siteden doğrudan kayıt. Bölünme anı yavaşlatıldı.</figcaption></figure>
+    <p>Mesleğini seçip beyanını onaylayan ziyaretçi yine ana sayfadaki hücreyi görüyor. Hücre uzuyor, boğumlanıyor, iki hücreye ayrılıyor. Aralarında doğan ışık büyüyüp ekranı kaplıyor ve Pro alan o ışığın içinden çıkıyor.</p>
+    <div class="uc">
+      <figure><img data-src="img/m-1.webp" alt="Hücre boğumlanarak bölünmeye başlıyor"><figcaption><b>Bölünme</b> Çekirdek ikiye ayrılıyor.</figcaption></figure>
+      <figure><img data-src="img/m-2.webp" alt="İki hücrenin arasında ışık doğuyor"><figcaption><b>Işık</b> İki hücrenin arasında doğuyor.</figcaption></figure>
+      <figure><img data-src="img/m-3.webp" alt="Işık halkasının içinden Pro alan beliriyor"><figcaption><b>Geçiş</b> Pro alan halkanın içinden açılıyor.</figcaption></figure>
+    </div>
+    <h3>Neyi neden değiştirdik?</h3>
+    <ol>
+      <li><b>Tek yönlendirme.</b> İlk sürümde hücrenin üstünde “Dokun” dairesi ve “Hücreye tıklayın” yazısı vardı. İkisini de kaldırdık, tek bir düğme kaldı.</li>
+      <li><b>Sakin arka plan.</b> Arkadaki laboratuvar görüntüsü yavaşladı ve soluklaştı, organellerin rengi canlandı. Göz doğrudan hücreye gidiyor.</li>
+      <li><b>Metin sahnede.</b> Alttaki açıklama listesi yerine her adımın başlığı animasyonla birlikte değişiyor.</li>
+      <li><b>Telefonda hafif.</b> 3B hücre dokunulana kadar yüklenmiyor, önce görseli duruyor.</li>
+    </ol>
+    <h3>Ürünler de Blender’da</h3>
+    <p>40 ürünün 3B modeli Blender’dan çıktı. Hepsi aynı açı ve aynı ışıkla hazırlandı, ziyaretçi ürün sayfasında kutuyu çevirip bakabiliyor.</p>
+    <figure><img data-src="img/if-urun.webp" alt="Ürün sayfası"><figcaption>Ürünler sayfası.</figcaption></figure>
+    <h3>Kim ne yaptı?</h3>
+    <p>Tasarım yönü, kararlar ve müşteriyle süreç bende. Kodu Claude ile yazdım. Site bugüne kadar 87 revizeden geçti.</p>
+    <div class="dugmeler"><a class="d acik" href="https://burcuorer.github.io/intrafarma/" target="_blank" rel="noopener">Siteyi aç <svg class="i i-arrow-up-right" viewBox="0 0 256 256" aria-hidden="true"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg></a><button class="d cizgi" data-kapat>İşlere dön</button></div>
+  </article></dialog>
+<dialog id="kare" aria-label="Çekilen kare"><button class="yuv kapat" data-kapat aria-label="Kapat"><svg class="i i-x" viewBox="0 0 256 256" aria-hidden="true"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></svg></button><img id="kareImg" alt="Filtreli karakter karesi"><div class="alt"><span>Görsele basılı tutarak ya da sağ tıklayarak kaydedebilirsin.</span><button class="d acik" data-kapat>Tamam</button></div></dialog>
+<script type="module" src="js/uygulama.js"></script>
 </body>
 </html>
